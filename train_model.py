@@ -29,5 +29,5 @@ print()
 print("Средняя ошибка модели:", mean_absolute_error(y_test, pred))
 
 print()
-new_student = pd.DataFrame([[6, 85, 7]], columns=cols)
+new_student = pd.DataFrame([[1, 50, 3]], columns=cols)
 print("Предсказанный балл:", model.predict(new_student)[0])

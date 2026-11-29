@@ -3,7 +3,7 @@ import pandas as pd
 # 1. Загрузка
 df = pd.read_csv("data/students_dirty.csv")
 print("До очистки:", df.shape)
-df.head(5)
+print(df.head(5))
 df.info()
 # 2. Убираем лишние пробелы во всех текстовых ячейках
 df = df.map(lambda x: x.strip() if isinstance(x, str) else x)
