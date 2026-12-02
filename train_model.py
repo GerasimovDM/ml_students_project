@@ -14,20 +14,23 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
 medians = X_train.median()
 X_train = X_train.fillna(medians)
 
-#Инициализируем модель "Случайный лес" (Random Forest).
-model = RandomForestRegressor()
+from sklearn.dummy import DummyRegressor
+from sklearn.linear_model import LinearRegression
+
+# 1. Базовая модель (предсказывает среднее значение)
+dummy = DummyRegressor()
+dummy.fit(X_train, y_train)
+dummy_pred = dummy.predict(X_test)
+print(f"MAE Dummy (среднее): {mean_absolute_error(y_test, dummy_pred):.2f}")
+
+# 2. Линейная регрессия
+lr = LinearRegression()
+lr.fit(X_train, y_train)
+lr_pred = lr.predict(X_test)
+print(f"MAE Linear Regression: {mean_absolute_error(y_test, lr_pred):.2f}")
+
+# 3. Random Forest (с фиксированным random_state!)
+model = RandomForestRegressor(n_estimators=300, max_depth=15, random_state=42)
 model.fit(X_train, y_train)
-
-# Делаем предсказания для тестовой выборки
 pred = model.predict(X_test)
-mean_absolute_error(y_test, pred)
-print("\nВажность признаков:")
-for feature, importance in zip(cols, model.feature_importances_):
-    print(f"{feature}: {importance:.2f}")
-
-print()
-print("Средняя ошибка модели:", mean_absolute_error(y_test, pred))
-
-print()
-new_student = pd.DataFrame([[1, 50, 3]], columns=cols)
-print("Предсказанный балл:", model.predict(new_student)[0])
+print(f"MAE Random Forest: {mean_absolute_error(y_test, pred):.2f}")

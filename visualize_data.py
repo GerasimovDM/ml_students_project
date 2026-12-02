@@ -22,4 +22,8 @@ plt.scatter(df_plot.sleep_hours,
 plt.xlabel('Сон в часах')
 plt.ylabel('Оценка')
 
-plt.show()
+#plt.show()
+
+import os
+os.makedirs('images', exist_ok=True)
+plt.savefig('images/plot_study_hours.png', bbox_inches='tight')
