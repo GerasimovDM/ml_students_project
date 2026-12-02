@@ -9,7 +9,8 @@
    - `clean_data.py` (очистит их)
    - `visualize_data.py` (сохранит графики в папку `images`)
    - `train_model.py` (обучит модели и выдаст метрики)
-   - 
+   
+
 ## Графики
 ![Зависимость от учебы](images/plot_study_hours.png)
 
@@ -27,4 +28,5 @@
 3. **Признак `efficiency`:** Собран из `study_hours` и `sleep_hours`. Важность этого признака в Random Forest низкая (3%), так как деревья сами находят нелинейные взаимодействия между исходными признаками.
 
 ## Стек
-`Python`, `Pandas`, `Scikit-learn`, `Matplotlib`.
+`Python`, `Pandas`, `Scikit-learn`, `Matplotlib`, `Seaborn`, `Jupyter`.
+
